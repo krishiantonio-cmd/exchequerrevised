@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exchequer Risk Management — Cold Call Scripts v5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f3f0;color:#1a1a1a;line-height:1.6}
+.wrap{max-width:940px;margin:0 auto;padding:2rem 1.5rem}
+.top-bar{display:flex;align-items:center;gap:10px;margin-bottom:.4rem;flex-wrap:wrap}
+.logo-ex{background:#1a1a1a;color:#fff;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;letter-spacing:.02em}
+.logo-sub{background:#eaf3de;color:#3b6d11;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px}
+.v-badge{background:#e6f1fb;color:#185fa5;font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px}
+h1{font-size:20px;font-weight:600;color:#1a1a1a}
+.tagline{font-size:13px;color:#666;margin-bottom:1.25rem}
+.qual-bar{background:#fff9ee;border:1px solid #f0d89a;border-radius:8px;padding:11px 16px;margin-bottom:1.25rem}
+.qual-bar h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#ba7517;margin-bottom:7px}
+.qual-row{display:flex;gap:20px;flex-wrap:wrap}
+.qual-item{font-size:13px;color:#1a1a1a;display:flex;gap:7px;align-items:flex-start}
+.qual-item::before{content:"★";color:#ba7517;font-weight:700;flex-shrink:0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.nav-btn{padding:7px 15px;font-size:13px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#555;cursor:pointer;font-weight:500;transition:all .15s}
+.nav-btn:hover{background:#eeece8;color:#222}
+.nav-btn.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.panel{display:none}
+.panel.active{display:block}
+.icp-header{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem}
+.tier-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.t1{background:#e8f0e8;color:#2d5a2d}
+.t2{background:#e6f1fb;color:#185fa5}
+.t3{background:#faeeda;color:#ba7517}
+.icp-header h2{font-size:17px;font-weight:600;margin-bottom:5px}
+.icp-header p{font-size:13px;color:#555;line-height:1.55}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12px;padding:3px 10px;border-radius:20px;font-weight:500}
+.pill-g{background:#eaf3de;color:#3b6d11}
+.pill-b{background:#e6f1fb;color:#185fa5}
+.pill-a{background:#faeeda;color:#ba7517}
+.pill-r{background:#fcebeb;color:#a32d2d}
+.vtabs{display:flex;gap:0;margin-bottom:1.25rem;border:1px solid #e0ddd6;border-radius:6px;overflow:hidden;width:fit-content}
+.vtab{padding:7px 18px;font-size:13px;border:none;background:#fff;color:#555;cursor:pointer;font-weight:500;transition:all .15s}
+.vtab.active{background:#1a1a1a;color:#fff}
+.version{display:none}
+.version.active{display:grid;gap:12px}
+.card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;overflow:hidden}
+.card-hd{padding:10px 16px;border-bottom:1px solid #e0ddd6;background:#fafaf8}
+.card-hd span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.card-body{padding:16px}
+.tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:5px}
+.tg{background:#eaf3de;color:#3b6d11}
+.tb{background:#e6f1fb;color:#185fa5}
+.ta{background:#faeeda;color:#ba7517}
+.tp{background:#eeedfe;color:#534ab7}
+.tc{background:#faece7;color:#993c1d}
+.tr{background:#fcebeb;color:#a32d2d}
+.tk{background:#e8f0e8;color:#2d5a2d}
+.line{margin-bottom:12px}
+.line:last-child{margin-bottom:0}
+.sline{font-size:14px;color:#1a1a1a;line-height:1.65;padding:10px 14px;background:#f8f8f5;border-radius:6px;border-left:3px solid #d0cdc6;margin-bottom:6px}
+.sline:last-child{margin-bottom:0}
+.sline em{font-style:normal;color:#777;font-size:12px;display:block;margin-top:4px}
+.qual-gate{border-left:3px solid #ba7517;background:#fffcf4}
+.step-label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#ba7517;margin-bottom:5px}
+.obj-grid{display:grid;gap:8px}
+.obj-row{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:start}
+.oq{font-size:13px;color:#993c1d;font-style:italic;padding:8px 10px;background:#faece7;border-radius:6px;line-height:1.5}
+.oa{font-size:13px;color:#1a1a1a;line-height:1.6;padding:8px 10px;background:#f8f8f5;border-radius:6px}
+.dq-list{list-style:none}
+.dq-list li{font-size:13px;padding:7px 12px;border-bottom:1px solid #f0ede8;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.dq-list li:last-child{border-bottom:none}
+.dq-list li::before{content:"→";color:#444;flex-shrink:0;font-weight:600}
+.dq-list li.qual-q::before{content:"★";color:#ba7517}
+.dq-list li.qual-q{background:#fffcf0}
+.closer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.closer{padding:10px;background:#f8f8f5;border-radius:6px;border:1px solid #e8e5de}
+.closer-type{font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.closer p{font-size:13px;color:#1a1a1a;line-height:1.55;font-style:italic}
+.alt-grid{display:grid;gap:8px}
+.alt{padding:10px 12px;border:1px solid #e8e5de;border-radius:6px;background:#f8f8f5}
+.alt p{font-size:13px;color:#1a1a1a;line-height:1.6;font-style:italic;margin-top:5px}
+.bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bc{padding:10px;background:#f8f8f5;border-radius:6px;border:1px solid #e8e5de}
+.bc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#666;margin-bottom:6px}
+.bc ul{list-style:none}
+.bc ul li{font-size:13px;color:#1a1a1a;padding:2px 0;display:flex;gap:6px}
+.bc ul li::before{content:"–";color:#999;flex-shrink:0}
+.flow-steps{background:#fff;border:1px solid #e0ddd6;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.flow-steps .card-hd{padding:10px 16px;border-bottom:1px solid #e0ddd6;background:#fafaf8}
+.flow-steps .card-hd span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.flow-row{display:grid;grid-template-columns:28px 1fr;gap:0;border-bottom:1px solid #f0ede8}
+.flow-row:last-child{border-bottom:none}
+.flow-num{background:#1a1a1a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;min-height:36px;flex-shrink:0}
+.flow-text{padding:8px 12px;font-size:13px;color:#1a1a1a;line-height:1.5}
+.flow-text strong{color:#1a1a1a}
+.flow-text span{color:#777;font-size:12px;display:block;margin-top:2px}
+.signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.signal-item{padding:8px 10px;border-radius:6px;border:1px solid #e8e5de;background:#f8f8f5;font-size:12px;color:#333;line-height:1.5}
+.signal-item strong{color:#1a1a1a;display:block;margin-bottom:2px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.signal-high{border-left:3px solid #c0392b}
+.signal-med{border-left:3px solid #ba7517}
+ph{color:#c0392b;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top-bar">
+  <span class="logo-ex">Exchequer</span>
+  <span class="logo-sub">Risk Management</span>
+  <span class="v-badge">v5 — Playbook ICPs</span>
+  <h1>Cold Call Script Library</h1>
+</div>
+<p class="tagline">FCA-regulated · Lloyd's broker · Independent · Open market · Based on ICP &amp; Market Intelligence Playbook May 2026</p>
+
+<div class="qual-bar">
+  <h3>Lead Qualification Criteria — all ICPs</h3>
+  <div class="qual-row">
+    <div class="qual-item">Renewal within 45 days</div>
+    <div class="qual-item">Will share existing schedule of cover / insurance documents</div>
+    <div class="qual-item">"I want to discuss this now" — active intent, not passive</div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="switchICP('omb',this)">Seg A — Complex OMBs</button>
+  <button class="nav-btn" onclick="switchICP('finserv',this)">Seg B — Financial Services</button>
+  <button class="nav-btn" onclick="switchICP('iht',this)">Seg C — IHT / BPR Owners</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEG A: COMPLEX OMBs                                          -->
+<!-- ============================================================ -->
+<div class="panel active" id="panel-omb">
+  <div class="icp-header">
+    <span class="tier-badge t1">Segment A — Highest Volume</span>
+    <h2>Complex Owner-Managed Businesses</h2>
+    <p>Construction · Property Development · Manufacturing · Engineering · Logistics. Turnover £5m–£75m, 20–250 employees. Primary decision-maker: MD / CEO (also the insurance buyer in true OMBs). Secondary: FD / CFO at £30m+ turnover. Core pain: outgrown their current broker — cover hasn't kept pace with new contracts, new premises, new directors, fleet growth.</p>
+    <div class="pills">
+      <span class="pill pill-g">PI · D&amp;O · Commercial Combined · Fleet · Cyber</span>
+      <span class="pill pill-b">£10K–£75K premium range</span>
+      <span class="pill pill-a">Trigger: contract win · new director · planning consent · headcount growth</span>
+    </div>
+    <div class="signal-grid">
+      <div class="signal-item signal-high"><strong>HIGH — Contract win</strong>Public sector or Tier 1 award — imposes new PI limits the current broker may not understand.</div>
+      <div class="signal-item signal-high"><strong>HIGH — New director</strong>Filed at Companies House. Triggers D&amp;O review, signals business growth.</div>
+      <div class="signal-item signal-high"><strong>HIGH — Planning consent</strong>New site creates structural warranty, latent defects and site liability requirements.</div>
+      <div class="signal-item signal-med"><strong>MEDIUM — Headcount growth</strong>20%+ growth in 12 months, or hiring H&amp;S Manager / Contracts Manager / first FD.</div>
+    </div>
+  </div>
+
+  <div class="vtabs">
+    <button class="vtab active" onclick="switchVersion('omb','full',this.parentElement)">Full script</button>
+    <button class="vtab" onclick="switchVersion('omb','short',this.parentElement)">Short version</button>
+  </div>
+
+  <div class="version active" id="omb-full">
+
+    <div class="flow-steps">
+      <div class="card-hd"><span>Call flow — at a glance</span></div>
+      <div class="flow-row"><div class="flow-num">1</div><div class="flow-text"><strong>Opening</strong><span>Name + Exchequer + independent Lloyd's broker</span></div></div>
+      <div class="flow-row"><div class="flow-num">2</div><div class="flow-text"><strong>Personalisation</strong><span>"I came across [Company Name] — [trigger signal] — thought you'd be the right person to speak to."</span></div></div>
+      <div class="flow-row"><div class="flow-num">3</div><div class="flow-text"><strong>The problem</strong><span>Cover hasn't kept pace with business growth — new contracts, new directors, fleet expansion</span></div></div>
+      <div class="flow-row"><div class="flow-num">4</div><div class="flow-text"><strong>Soft qualifying question</strong><span>"Is your renewal coming up in the next few months?" — let them answer first</span></div></div>
+      <div class="flow-row"><div class="flow-num">5</div><div class="flow-text"><strong>Value prop</strong><span>Open market, Lloyd's panel, specialist wording — not a generalist renewals machine</span></div></div>
+      <div class="flow-row"><div class="flow-num">6</div><div class="flow-text"><strong>Close + doc ask</strong><span>"Send me your schedule of cover — I'll come to the call with a specific comparison ready."</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Core call script</span></div>
+      <div class="card-body">
+        <div class="line"><div class="tag tk">Opening</div>
+          <div class="sline">"Hi <ph>[Name]</ph> — I'm Anne from Exchequer Risk Management. We're an independent Lloyd's broker — we specialise in commercial insurance for construction and property businesses specifically. Is now a reasonable moment?"</div>
+        </div>
+        <div class="line"><div class="tag tp">Personalisation — Step 2</div>
+          <div class="sline"><em class="step-label">PERSONALISATION</em>"I came across <ph>[Company Name]</ph> — <ph>[trigger: e.g. saw you recently won a contract with X / noticed you've filed a new director at Companies House / saw planning consent was granted on your new site]</ph> — and thought you'd be exactly the right person to speak to about this."<em>Pause. Let them respond. They'll either confirm their role or redirect you. Either is fine.</em></div>
+        </div>
+        <div class="line"><div class="tag tb">The problem</div>
+          <div class="sline">"The thing we find most often with businesses at your stage is that the cover hasn't kept pace with the business. New contracts, new directors, bigger fleet — the policy just rolls over every year and nobody actually checks whether the wording still fits. Most generalist brokers don't flag it until something goes wrong."</div>
+        </div>
+        <div class="line"><div class="tag tp">Soft qualifying question</div>
+          <div class="sline">"We've been speaking to a few firms in your sector recently — <ph>[construction / property]</ph> businesses that have grown quickly and found their cover hadn't kept pace. Is that something that rings true for you at the moment?"<em>Let them answer. Don't rush. If they say "we're fine with what we have" — that's your cue to go into the value prop as a response, not before it.</em></div>
+        </div>
+        <div class="line"><div class="tag ta">Value prop</div>
+          <div class="sline">"What we do differently — we're independent and open market. We go to Chubb, AXA, Zurich, and others to find the right wording and price for your specific risk profile. We understand construction and property risk specifically — not just the premium, but what the policy actually covers versus excludes. Our MD has 98% client retention year on year because we treat every account like it matters."</div>
+        </div>
+        <div class="line"><div class="tag tr">Renewal confirmation</div>
+          <div class="sline qual-gate"><em>If not confirmed yet: "When exactly does your renewal fall?" — within 45 days → close. Outside 45 days → note date, set callback 6–8 weeks before.</em></div>
+        </div>
+        <div class="line"><div class="tag tr">Doc ask — state it, don't ask it</div>
+          <div class="sline qual-gate">"It's worth a 30-minute call with one of our specialists. Send me your current schedule of cover beforehand — we'll come to it with a specific comparison for your business, not a generic pitch."<em>Statement. If they send it, they're qualified. If they don't, they're not serious.</em></div>
+        </div>
+        <div class="line"><div class="tag tg">Close</div>
+          <div class="sline">"Are you free for a call this week or early next?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Alternate openers — trigger-led</span></div>
+      <div class="card-body">
+        <div class="alt-grid">
+          <div class="alt"><div class="tag tk">Contract win trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I saw <ph>[Company Name]</ph> recently won a contract with <ph>[client / authority]</ph> — congratulations. Those larger public sector contracts often impose new PI limits and combined liability conditions that existing policies don't cover automatically. Is your broker on top of that?"</p>
+          </div>
+          <div class="alt"><div class="tag tb">New director trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. I noticed <ph>[Company Name]</ph> recently added a new director at Companies House. That's usually the moment a D&amp;O policy needs updating — and it's the one most commercial brokers don't flag. Is that something your broker has come back to you on?"</p>
+          </div>
+          <div class="alt"><div class="tag ta">Planning consent trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I saw planning consent came through for <ph>[site / development]</ph>. New sites trigger a structural warranty, latent defects cover, and site liability requirement that usually isn't in an existing commercial policy. Worth 30 minutes before the build starts?"</p>
+          </div>
+          <div class="alt"><div class="tag tp">Business growth / outgrown broker</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. Quick question — when did your commercial insurance last have a full review, not just a renewal? In your sector, when a business grows from a certain size, the cover that worked at £5m turnover isn't right at £20m. Most generalist brokers don't proactively flag that."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Objection handling</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row">
+            <div class="oq">"We're happy with our current broker."</div>
+            <div class="oa">Good to hear. The question is whether they're keeping pace with your business — new contracts, new directors, fleet changes. Most generalist brokers don't proactively review the wording, they just renew. We do a free 30-minute gap analysis. If it's all in order, you've got confirmation. If it's not, you'll want to know before you need to claim.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"We're with [Howden / PIB / Gallagher]."</div>
+            <div class="oa">They're big operations. The question is whether the person who actually knows your business is still there, or whether you're now managed by someone who inherited the account. We're independent — your relationship doesn't get absorbed into a consolidator. Worth a 30-minute comparison.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Renewal isn't for months."</div>
+            <div class="oa">That's actually the right time to start — if you wait until you're in the renewal window, you lose the leverage to negotiate. Starting now means we have time to do a proper review. When does it fall?</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Our FD / procurement handles this."</div>
+            <div class="oa">Of course — who's the right person to speak with there? I can send a one-page summary of what a gap analysis would cover so it's not a cold intro for them.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"We won a big contract — our broker is sorting it."</div>
+            <div class="oa">Good that they're on it. The thing worth checking is whether they understand the specific wording that contract requires — PI limit, combined liability conditions, and any contract-specific clauses. That's where generalist brokers tend to fall short. Worth a second opinion before you sign off on it.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Send me information."</div>
+            <div class="oa">Of course — when's your renewal? And if you can send over your current schedule of cover, I'll make it a proper comparison rather than a generic brochure. Much more useful for you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Discovery questions</span></div>
+      <div class="card-body">
+        <ul class="dq-list">
+          <li class="qual-q">When does your current policy renew? (★ Qual #1)</li>
+          <li class="qual-q">Can you share your current schedule of cover? (★ Qual #2)</li>
+          <li class="qual-q">Is this something you're actively looking to review? (★ Qual #3)</li>
+          <li>What's your approximate annual turnover — are you above or below £10m?</li>
+          <li>Have you won any new public sector or Tier 1 contracts in the last 12 months?</li>
+          <li>Have you added any new directors or changed your board structure recently?</li>
+          <li>Do you have a fleet — how many commercial vehicles?</li>
+          <li>What's your current PI limit, and when was it last reviewed?</li>
+          <li>Do you have D&O cover — and does it reflect your current board?</li>
+          <li>Who holds the broker relationship — you directly, or an FD / procurement?</li>
+          <li>Any claims or near-misses in the last three years?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Meeting closes</span></div>
+      <div class="card-body">
+        <div class="closer-grid">
+          <div class="closer"><div class="closer-type">Soft</div><p>"Would it be useful to have a gap analysis on your current cover ready before we speak? No cost — just a clear picture of what you have versus what your business actually needs right now."</p></div>
+          <div class="closer"><div class="closer-type">Assumptive</div><p>"Send me your schedule of cover today — I'll have a comparison ready for a call this week. Are mornings or afternoons better for you?"</p></div>
+          <div class="closer"><div class="closer-type">Direct</div><p>"It'd be worth 30 minutes this week. Send me your schedule of cover beforehand and we'll come to it with a proper comparison — specific to your sector."</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Battlecard</span></div>
+      <div class="card-body">
+        <div class="bc-grid">
+          <div class="bc"><div class="bc-label">Target persona</div><ul><li>MD / CEO — also the insurance buyer</li><li>FD / CFO (at £30m+ turnover)</li><li>Ops Director</li></ul></div>
+          <div class="bc"><div class="bc-label">Core pains</div><ul><li>Cover hasn't kept pace with business growth</li><li>Generalist broker — no proactive review</li><li>New contracts imposing unknown PI requirements</li><li>D&O not updated after director changes</li></ul></div>
+          <div class="bc"><div class="bc-label">Key differentiators</div><ul><li>Independent — open market, Lloyd's panel</li><li>Specialist construction/property wording</li><li>Chubb, AXA, Zurich access</li><li>98% client retention — real relationship</li></ul></div>
+          <div class="bc"><div class="bc-label">Qualification gate</div><ul><li>★ Renewal within 45 days</li><li>★ Will share schedule of cover</li><li>★ Active intent — not passive</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="version" id="omb-short">
+    <div class="card">
+      <div class="card-hd"><span>Short script — under 60 seconds</span></div>
+      <div class="card-body">
+        <div class="sline">"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. Independent Lloyd's broker, construction and property specialist. I came across <ph>[Company Name]</ph> — <ph>[trigger signal]</ph> — and thought you'd be the right person to speak to. Quick question: when did your commercial insurance last have a proper review — not just a renewal?"<em>Let them answer.</em></div>
+        <div class="sline">"The thing is, most firms in your sector are on cover that was set up when the business was smaller — and nobody proactively reviews it. New contracts, new directors, fleet changes — the wording just doesn't update automatically. We're independent so we can do a proper gap analysis. When's your renewal?"<em>If within 45 days: "Send me your schedule of cover and I'll have a comparison ready before we speak."</em></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span>Quick objections</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row"><div class="oq">"Happy with our broker."</div><div class="oa">When did they last proactively review the wording — not just renew? That's where the gap usually is. Free 30-min check.</div></div>
+          <div class="obj-row"><div class="oq">"Renewal not for months."</div><div class="oa">Better to start now — you have leverage before the window. When exactly does it fall?</div></div>
+          <div class="obj-row"><div class="oq">"FD handles it."</div><div class="oa">Who's the right person to speak with there? I can send a one-pager for them.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEG B: FINANCIAL SERVICES                                     -->
+<!-- ============================================================ -->
+<div class="panel" id="panel-finserv">
+  <div class="icp-header">
+    <span class="tier-badge t2">Segment B — Highest Premium</span>
+    <h2>Financial Services Firms &amp; Funds</h2>
+    <p>Fintech (Series A+) · Fund managers · Family offices · Investment managers · Specialist lenders · Compliance consultancies. FCA-authorised. Decision-maker: CEO or COO (under 50 staff), CFO or Head of Compliance (initiates review). Core pain: first PI and D&amp;O placed at FCA authorisation by a generalist broker — cover hasn't kept pace with new activities, new people, or business growth.</p>
+    <div class="pills">
+      <span class="pill pill-g">PI · D&amp;O · Cyber · Management Liability · EB</span>
+      <span class="pill pill-b">£20K–£100K+ premium range</span>
+      <span class="pill pill-a">Trigger: FCA auth · funding round · VoP · SMCR senior hire · new fund</span>
+    </div>
+    <div class="signal-grid">
+      <div class="signal-item signal-high"><strong>HIGH — FCA authorisation / VoP</strong>New auth or variation of permission = first policy often inadequate. Review window: 12–18 months post-auth.</div>
+      <div class="signal-item signal-high"><strong>HIGH — Series A+ funding</strong>New investors require adequate D&amp;O and PI as a condition. Creates real urgency.</div>
+      <div class="signal-item signal-high"><strong>HIGH — New fund launch</strong>New mandate, new investor base, new PI exposure — often a step change in risk profile.</div>
+      <div class="signal-item signal-med"><strong>MEDIUM — Head of Compliance / CRO hire</strong>Insurance review follows as standard when compliance infrastructure is being built.</div>
+    </div>
+  </div>
+
+  <div class="vtabs">
+    <button class="vtab active" onclick="switchVersion('finserv','full',this.parentElement)">Full script</button>
+    <button class="vtab" onclick="switchVersion('finserv','short',this.parentElement)">Short version</button>
+  </div>
+
+  <div class="version active" id="finserv-full">
+
+    <div class="flow-steps">
+      <div class="card-hd"><span>Call flow — at a glance</span></div>
+      <div class="flow-row"><div class="flow-num">1</div><div class="flow-text"><strong>Opening</strong><span>Name + Exchequer + FCA-regulated, financial services specialist</span></div></div>
+      <div class="flow-row"><div class="flow-num">2</div><div class="flow-text"><strong>Personalisation</strong><span>"I saw [trigger — funding round / FCA auth / new fund / senior hire] — thought you'd be the right person to speak to."</span></div></div>
+      <div class="flow-row"><div class="flow-num">3</div><div class="flow-text"><strong>The problem</strong><span>Cover placed when the business was first regulated hasn't kept pace with how it's grown since</span></div></div>
+      <div class="flow-row"><div class="flow-num">4</div><div class="flow-text"><strong>Soft qualifying question</strong><span>"Is your financial lines cover something you've reviewed since you were authorised?" — let them answer</span></div></div>
+      <div class="flow-row"><div class="flow-num">5</div><div class="flow-text"><strong>Value prop</strong><span>FCA-regulated ourselves · financial services language · Chubb and AXA panel · single counterparty</span></div></div>
+      <div class="flow-row"><div class="flow-num">6</div><div class="flow-text"><strong>Close + doc ask</strong><span>"Send me your current insurance schedules — I'll come with a proper review ready."</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Core call script</span></div>
+      <div class="card-body">
+        <div class="line"><div class="tag tk">Opening</div>
+          <div class="sline">"Hi <ph>[Name]</ph> — I'm Anne from Exchequer Risk Management. We're an independent broker — we work specifically with regulated financial businesses on their insurance. Is now a reasonable moment?"</div>
+        </div>
+        <div class="line"><div class="tag tp">Personalisation — Step 2</div>
+          <div class="sline"><em class="step-label">PERSONALISATION</em>"I came across <ph>[Company Name]</ph> on the FCA Register — <ph>[trigger: e.g. saw you recently received authorisation / noticed you launched a new fund / saw the Series A announcement]</ph> — and thought you'd be exactly the right person to speak to."<em>Pause. Let them confirm their role.</em></div>
+        </div>
+        <div class="line"><div class="tag tb">The problem</div>
+          <div class="sline">"The thing we find most often is that businesses like yours get their insurance sorted when they first get regulated — usually in a rush, through whoever was recommended — and then it just rolls over every year without anyone checking whether it still fits. As the business grows, the cover often doesn't keep pace. Most firms only find out when something goes wrong or an investor asks to see it."</div>
+        </div>
+        <div class="line"><div class="tag tp">Soft qualifying question</div>
+          <div class="sline">"Has your insurance had a proper review recently — or has it just been rolling over in the background?"<em>Simple. Direct. Most will say it hasn't been reviewed. That's your green light.</em></div>
+        </div>
+        <div class="line"><div class="tag ta">Value prop</div>
+          <div class="sline">"We're regulated ourselves — so we understand what businesses like yours actually need, not just what a standard policy says. We work across all your cover in one place — professional indemnity, directors' cover, cyber, employee benefits — rather than you dealing with four different brokers for four different policies."</div>
+        </div>
+        <div class="line"><div class="tag tr">Renewal confirmation</div>
+          <div class="sline qual-gate"><em>If not confirmed yet: "When does your insurance renew?" — within 45 days → close. Outside 45 days → note the date, set a callback.</em></div>
+        </div>
+        <div class="line"><div class="tag tr">Doc ask — state it, don't ask it</div>
+          <div class="sline qual-gate">"It's worth a 30-minute call with one of our team. Send me your current insurance schedules beforehand — we'll come with a proper review ready, specific to your business."<em>Statement. If they send it, they're qualified. If they don't, they're not serious.</em></div>
+        </div>
+        <div class="line"><div class="tag tg">Close</div>
+          <div class="sline">"Are you free for a call this week or early next?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Alternate openers — trigger-led</span></div>
+      <div class="card-body">
+        <div class="alt-grid">
+          <div class="alt"><div class="tag tk">FCA authorisation / VoP trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I noticed <ph>[Company Name]</ph> recently got regulated — congratulations. The insurance that gets put in place at that stage is almost always done in a rush through whoever was recommended, and tends to not quite fit 12 months down the line. Is that something you've had a chance to look at?"</p>
+          </div>
+          <div class="alt"><div class="tag tb">Series A / funding round trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. I saw <ph>[Company Name]</ph> recently raised <ph>[funding round]</ph> — congratulations. At that stage, new investors typically want to see the right insurance in place — directors' cover, professional indemnity — and what you had pre-raise often isn't quite right anymore. Is your broker on top of that?"</p>
+          </div>
+          <div class="alt"><div class="tag ta">New fund / growth milestone trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I saw <ph>[Company Name]</ph> recently launched <ph>[fund name]</ph>. When you add a new fund the risk profile changes — the level of cover that was right before often isn't enough anymore — and most brokers don't flag it. Worth a quick review?"</p>
+          </div>
+          <div class="alt"><div class="tag tp">Head of Compliance / CRO hire trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. I noticed <ph>[Company Name]</ph> is hiring for a Head of Compliance — or recently brought one on board. That's usually the point where a firm's insurance programme gets audited for the first time. We specialise in financial lines for FCA-authorised firms — worth a conversation before that audit lands on someone's desk?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Objection handling</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row">
+            <div class="oq">"We've already got our insurance in place."</div>
+            <div class="oa">Good. The question is whether it still fits — as you've grown, taken on more activities, brought in new people — the policy that was right when you started often doesn't cover where you are now. It's a 30-minute review. If it's all fine, you've got confirmation.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Our law firm / accountant recommended a broker."</div>
+            <div class="oa">That's the most common way it happens — and it usually gets you covered for day one but nobody reviews it as the business grows. We're regulated ourselves so we understand what's actually needed. Worth a second opinion at no cost.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"We use a specialist financial lines broker."</div>
+            <div class="oa">Good — that's the right instinct. When did they last do a proper review though — not just a renewal? If it's been more than 12 months, there's usually something that's shifted. We can do a comparison at no cost.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Our investors sort this out."</div>
+            <div class="oa">Worth checking whether what investors required is actually adequate for the size and scope of what you're doing now. What they ask for is often the minimum — not necessarily the right level. I can do a quick review at no cost.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Send me information."</div>
+            <div class="oa">Of course — when does your insurance renew? And if you can send over your current schedule, I'll make it a proper comparison rather than a generic brochure.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Discovery questions</span></div>
+      <div class="card-body">
+        <ul class="dq-list">
+          <li class="qual-q">When does your insurance renew? (★ Qual #1)</li>
+          <li class="qual-q">Can you share your current insurance schedules? (★ Qual #2)</li>
+          <li class="qual-q">Has your insurance had a proper review since you first got regulated? (★ Qual #3)</li>
+          <li>What does the business mainly do — fund management, lending, advisory, other?</li>
+          <li>Have you added any new regulated activities or expanded what the business does in the last 18 months?</li>
+          <li>What's the approximate size of the business — revenue, or assets under management if a fund?</li>
+          <li>How many senior people are personally named on your regulatory permissions?</li>
+          <li>Have you raised institutional funding — and did investors require specific cover levels?</li>
+          <li>Do you have cyber liability in your current programme?</li>
+          <li>Who makes the final call on insurance — CEO, COO, CFO, or Head of Compliance?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Meeting closes</span></div>
+      <div class="card-body">
+        <div class="closer-grid">
+          <div class="closer"><div class="closer-type">Soft</div><p>"Would it be useful to have a proper review of your cover before your renewal? No cost — just a clear picture of where you stand."</p></div>
+          <div class="closer"><div class="closer-type">Assumptive</div><p>"Send me your current insurance schedules today and I'll have a review ready for a call this week. Are mornings or afternoons better for you?"</p></div>
+          <div class="closer"><div class="closer-type">Direct</div><p>"It'd be worth 30 minutes this week. Send me your insurance schedules beforehand and we'll come with a proper review — specific to your business, not a generic overview."</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Battlecard</span></div>
+      <div class="card-body">
+        <div class="bc-grid">
+          <div class="bc"><div class="bc-label">Target persona</div><ul><li>CEO / COO (under 50 staff)</li><li>CFO or Head of Compliance (initiates)</li><li>Family Office Director</li></ul></div>
+          <div class="bc"><div class="bc-label">Core pains</div><ul><li>Cover placed at authorisation — never reviewed</li><li>Generalist broker doesn't understand FCA permissions</li><li>SMCR obligations not reflected in D&O</li><li>Investor / counterparty pressure on cover adequacy</li></ul></div>
+          <div class="bc"><div class="bc-label">Key differentiators</div><ul><li>FCA-regulated ourselves — peer credibility</li><li>Speak financial services language natively</li><li>Chubb + AXA panel for financial lines</li><li>Single counterparty across all financial lines</li></ul></div>
+          <div class="bc"><div class="bc-label">Qualification gate</div><ul><li>★ Renewal within 45 days</li><li>★ Will share PI / D&O schedules</li><li>★ Acknowledges cover hasn't been reviewed</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="version" id="finserv-short">
+    <div class="card">
+      <div class="card-hd"><span>Short script — under 60 seconds</span></div>
+      <div class="card-body">
+        <div class="sline">"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. We're an independent broker — we work with regulated financial businesses on their insurance. I came across <ph>[Company Name]</ph> and thought you'd be exactly the right person to speak to. Quick question: has your insurance had a proper review recently — or has it just been rolling over in the background?"<em>Let them answer.</em></div>
+        <div class="sline">"That's the most common situation we find — cover that was set up in a rush and never reviewed as the business grew. The wording doesn't update itself. We're regulated ourselves so we understand what's actually required. When's your renewal? If it's coming up, send me your current insurance schedules and I'll have a proper review ready before we speak."</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span>Quick objections</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row"><div class="oq">"We've got cover in place."</div><div class="oa">When did someone last properly review it — not just renew it? That's usually where the gap is. Free 30-minute check.</div></div>
+          <div class="obj-row"><div class="oq">"We use a specialist broker."</div><div class="oa">Good instinct. When did they last do a proper review — not just a renewal? Worth a second opinion at no cost.</div></div>
+          <div class="obj-row"><div class="oq">"Renewal not for months."</div><div class="oa">Better to start now — gives us time to do a proper review. When exactly does it fall?</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEG C: IHT / BPR OWNERS                                      -->
+<!-- ============================================================ -->
+<div class="panel" id="panel-iht">
+  <div class="icp-header">
+    <span class="tier-badge t3">Segment C — Time Critical</span>
+    <h2>Business Owners with IHT / BPR Exposure</h2>
+    <p>Manufacturing · Construction · Professional services · Property · Specialist retail. Business valued above £1m. Owner is MD / Founder, 15+ years tenure, age 50–70, wealth concentrated in the business. <strong>The BPR cap took effect April 2026</strong> — a business worth £5m now carries up to £800,000 of IHT liability the family may have no liquid means to pay without a forced sale. Every month without a plan matters.</p>
+    <div class="pills">
+      <span class="pill pill-r">BPR cap live — April 2026</span>
+      <span class="pill pill-g">Wealth planning · IHT mitigation · Life protection · Keyman</span>
+      <span class="pill pill-b">Trigger: 15+ yr tenure · net assets £1.5m+ · no succession visible</span>
+      <span class="pill pill-a">Opens the door to commercial insurance too</span>
+    </div>
+    <div class="signal-grid">
+      <div class="signal-item signal-high"><strong>HIGH — Long director tenure</strong>15+ years on Companies House. Illiquid wealth concentration, likely no succession structure.</div>
+      <div class="signal-item signal-high"><strong>HIGH — Net assets £1.5m+</strong>Filed accounts proxy for business valuation above the BPR threshold.</div>
+      <div class="signal-item signal-high"><strong>HIGH — No family succession</strong>No co-director with same surname. Wealth trapped in business with no exit route visible.</div>
+      <div class="signal-item signal-med"><strong>MEDIUM — Succession hiring</strong>Advertising for MD / Deputy MD for first time — actively thinking about the future.</div>
+    </div>
+  </div>
+
+  <div class="vtabs">
+    <button class="vtab active" onclick="switchVersion('iht','full',this.parentElement)">Full script</button>
+    <button class="vtab" onclick="switchVersion('iht','short',this.parentElement)">Short version</button>
+  </div>
+
+  <div class="version active" id="iht-full">
+
+    <div class="flow-steps">
+      <div class="card-hd"><span>Call flow — at a glance</span></div>
+      <div class="flow-row"><div class="flow-num">1</div><div class="flow-text"><strong>Opening</strong><span>Name + Exchequer + commercial insurance AND financial planning — different from a normal broker call</span></div></div>
+      <div class="flow-row"><div class="flow-num">2</div><div class="flow-text"><strong>Personalisation</strong><span>"I came across [Company Name] — [tenure / accounts signal] — and thought you'd be exactly the right person."</span></div></div>
+      <div class="flow-row"><div class="flow-num">3</div><div class="flow-text"><strong>The problem</strong><span>BPR change — April 2026 — business above £1m now carries IHT exposure the family can't pay without a forced sale</span></div></div>
+      <div class="flow-row"><div class="flow-num">4</div><div class="flow-text"><strong>Soft qualifying question</strong><span>"Has anyone walked you through what the BPR changes mean for a business like yours?" — let them answer</span></div></div>
+      <div class="flow-row"><div class="flow-num">5</div><div class="flow-text"><strong>Value prop</strong><span>Rare dual capability — commercial insurance AND in-house financial planning. No other generalist broker offers both.</span></div></div>
+      <div class="flow-row"><div class="flow-num">6</div><div class="flow-text"><strong>Close</strong><span>30-minute conversation — no documents needed upfront, just a conversation about the numbers.</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Core call script</span></div>
+      <div class="card-body">
+        <div class="line"><div class="tag tk">Opening</div>
+          <div class="sline">"Hi <ph>[Name]</ph> — I'm Anne from Exchequer Risk Management. We're a commercial insurance and financial planning firm — a bit different from a normal broker call. Is now a reasonable moment?"</div>
+        </div>
+        <div class="line"><div class="tag tp">Personalisation — Step 2</div>
+          <div class="sline"><em class="step-label">PERSONALISATION</em>"I came across <ph>[Company Name]</ph> — <ph>[trigger: e.g. looks like you've been building the business for a good while / saw you recently hit a milestone or picked up an award]</ph> — and thought you'd be exactly the right person to have a conversation with."<em>Warm, peer-level. Don't sound like you've been reading their accounts — sound like you noticed something worth mentioning.</em></div>
+        </div>
+        <div class="line"><div class="tag tb">The problem — BPR anchor</div>
+          <div class="sline">"The reason I'm reaching out is something that changed in April this year — the Business Property Relief rules. Up until April, a business like yours would pass to your family free of inheritance tax. That's changed. There's now a cap, and for a business valued above £1m the family faces an IHT liability they may have no liquid way to pay — without selling the business itself."<em>Pause. Let this land. Don't rush to the solution.</em></div>
+        </div>
+        <div class="line"><div class="tag tp">Soft qualifying question</div>
+          <div class="sline">"Has anyone actually walked you through what that means for a business at your level — or is it something you're aware of but haven't had a clear action plan on yet?"<em>Most will say they're aware but haven't acted. That's your green light.</em></div>
+        </div>
+        <div class="line"><div class="tag ta">Value prop</div>
+          <div class="sline">"What makes us different is we have both capabilities under one roof — commercial insurance brokerage and in-house financial planning. IHT mitigation, wealth structuring, life protection, and keyman cover — all handled together, not referred out to three different advisers. Most business owners in your position have never had one firm that could do all of it."</div>
+        </div>
+        <div class="line"><div class="tag tg">Close — no doc ask needed for this ICP</div>
+          <div class="sline">"It's worth a 30-minute conversation — no paperwork, just a chat about the numbers and what the options look like. Are you free this week or early next week?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Alternate openers</span></div>
+      <div class="card-body">
+        <div class="alt-grid">
+          <div class="alt"><div class="tag tk">Business continuity framing</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I'll be upfront — this is a slightly different call to the ones you usually get. We work with business owners who've built something significant and want to make sure it's protected — both the business itself and what happens to it and your family when you're not there. Is that something on your radar at the moment?"</p>
+          </div>
+          <div class="alt"><div class="tag tb">Direct BPR opener — for owners who are likely aware</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. Quick question — have you had a proper conversation with anyone about the Business Property Relief changes that came in this April? For a business at your level, the IHT exposure that's now in play is significant — and most advisers either don't have the tools to help or are still telling people to wait and see. We can actually do something about it."</p>
+          </div>
+          <div class="alt"><div class="tag ta">Succession trigger</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. I saw <ph>[Company Name]</ph> is looking for a <ph>[MD / Deputy MD]</ph> — which usually signals you're thinking about the next chapter for the business. That tends to be the same moment when the IHT and succession planning conversation becomes urgent too. Is that something you've got a plan on?"</p>
+          </div>
+          <div class="alt"><div class="tag tp">Legacy / milestone framing</div>
+            <p>"Hi <ph>[Name]</ph> — Anne from Exchequer. I saw <ph>[Company Name]</ph> recently <ph>[celebrated X years / picked up an award / hit a milestone]</ph> — congratulations. Something that's directly relevant to businesses at that stage is the BPR change that came in this April. The short version is — a business above £1m in value now has an IHT liability your family may not be able to pay without selling it. Worth a quick chat?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Objection handling</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row">
+            <div class="oq">"I've already spoken to my accountant / IFA about this."</div>
+            <div class="oa">Good — have they given you a concrete action plan, or more of a "we'll keep an eye on it"? The issue with most advisers is they can flag the problem but don't have all the tools to fix it. We handle IHT mitigation, life protection, keyman, and the commercial insurance all in one place — which tends to make the whole thing much simpler.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"I'll deal with it later — it's not urgent."</div>
+            <div class="oa">The urgency is the 7-year gifting clock — every month you don't act is a month that clock isn't running. For a business valued at £3–5m, the difference between starting now and waiting two years could be a significant amount of IHT liability. It's a 30-minute conversation — no commitment, just clarity on where you stand.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"My business won't be worth that much."</div>
+            <div class="oa">Worth checking — a lot of business owners undervalue what they've built, especially when retained earnings have been building up for years. Net assets on Companies House is a reasonable proxy. If you're above £1m in net assets, you're above the threshold and it's worth understanding the exposure.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"I'm planning to sell the business anyway."</div>
+            <div class="oa">That actually makes this more relevant, not less — a sale is a liquidity event that crystallises the tax position in a different way. The planning you do now determines what you walk away with. Worth a conversation before you're in the middle of a deal.</div>
+          </div>
+          <div class="obj-row">
+            <div class="oq">"Not interested."</div>
+            <div class="oa">Fair enough. Can I ask — is that because you've already got a plan in place, or more that it's not front of mind right now? Just helps me know whether to stay in touch.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Discovery questions</span></div>
+      <div class="card-body">
+        <ul class="dq-list">
+          <li class="qual-q">Are you aware of the BPR changes that came in April 2026 and what they mean for your business? (★ Qual #3 — intent signal)</li>
+          <li class="qual-q">Have you had a concrete action plan from an adviser — or more of a "wait and see"? (★ Qual #3 cont.)</li>
+          <li class="qual-q">Are you free for a 30-minute conversation this week or next? (★ Close — no doc ask needed for this ICP)</li>
+          <li>How long have you been running the business?</li>
+          <li>Is the business structured as a Ltd company, and are you the primary or sole shareholder?</li>
+          <li>Do you have a rough sense of the business valuation — is it above £1m net assets?</li>
+          <li>Is there a succession plan in place — family member, MBO, or external sale?</li>
+          <li>Do you currently have life protection or keyman cover in place?</li>
+          <li>Who's your current financial adviser — accountant, IFA, or neither?</li>
+        </ul>
+        <p style="font-size:12px;color:#777;margin-top:8px;font-style:italic;">Note: This ICP doesn't require a renewal trigger or schedule of cover — the conversation is about financial planning and business continuity, not a policy review. Qualification is active intent and willingness to have the conversation.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Meeting closes</span></div>
+      <div class="card-body">
+        <div class="closer-grid">
+          <div class="closer"><div class="closer-type">Soft</div><p>"Would it be useful to have a 30-minute conversation about where you stand with the BPR changes — no paperwork, just clarity on the numbers?"</p></div>
+          <div class="closer"><div class="closer-type">Assumptive</div><p>"I'll book 30 minutes with one of our financial planning specialists — are mornings or afternoons better for you this week?"</p></div>
+          <div class="closer"><div class="closer-type">Urgency</div><p>"Every month without a plan is a month the 7-year gifting clock isn't running. Let's get 30 minutes in the diary this week — no obligation, just a clear picture of what your options are."</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Battlecard</span></div>
+      <div class="card-body">
+        <div class="bc-grid">
+          <div class="bc"><div class="bc-label">Target persona</div><ul><li>MD / Founder, 15+ years tenure</li><li>Age 50–70, wealth concentrated in business</li><li>Net assets £1.5m+ on Companies House</li></ul></div>
+          <div class="bc"><div class="bc-label">Core pains</div><ul><li>BPR cap now live — IHT exposure they didn't have before</li><li>No liquid means for family to pay IHT without selling business</li><li>Adviser told them to "wait and see"</li><li>No succession plan in place</li></ul></div>
+          <div class="bc"><div class="bc-label">Key differentiators</div><ul><li>Dual capability: commercial insurance AND financial planning</li><li>IHT mitigation + life protection + keyman under one roof</li><li>No other generalist broker offers the complete suite</li><li>Time-critical — 7-year gifting clock is running</li></ul></div>
+          <div class="bc"><div class="bc-label">Qualification gate</div><ul><li>★ Business valued above £1m (net assets proxy)</li><li>★ No concrete action plan in place yet</li><li>★ Willing to have a 30-minute conversation</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="version" id="iht-short">
+    <div class="card">
+      <div class="card-hd"><span>Short script — under 60 seconds</span></div>
+      <div class="card-body">
+        <div class="sline">"Hi <ph>[Name]</ph> — Anne from Exchequer Risk Management. We're a commercial insurance and financial planning firm. I came across <ph>[Company Name]</ph> — <ph>[trigger signal]</ph> — and thought you'd be exactly the right person to speak to. Quick question: has anyone walked you through what the Business Property Relief changes that came in this April actually mean for a business at your level?"<em>Let them answer. Most will say they're vaguely aware but haven't acted.</em></div>
+        <div class="sline">"The short version is — a business above £1m in value now carries an IHT liability your family may not be able to pay without selling it. We handle the mitigation — IHT planning, life protection, keyman, commercial insurance — all under one roof. Worth 30 minutes before the clock runs further. Are you free this week?"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span>Quick objections</span></div>
+      <div class="card-body">
+        <div class="obj-grid">
+          <div class="obj-row"><div class="oq">"Already spoken to my accountant."</div><div class="oa">Have they given you a concrete plan or more of a "we're monitoring it"? We can actually act on it — IHT mitigation, life protection, keyman, all in one place.</div></div>
+          <div class="obj-row"><div class="oq">"Not urgent."</div><div class="oa">The 7-year gifting clock is running. Every month of delay costs real money at the end. It's 30 minutes — no paperwork, just clarity on the numbers.</div></div>
+          <div class="obj-row"><div class="oq">"My business isn't worth that much."</div><div class="oa">Worth checking — net assets on Companies House is a good proxy. If you're above £1m, you're above the threshold and the exposure is real.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function switchICP(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function switchVersion(icp,v,tabs){
+  var full=document.getElementById(icp+'-full');
+  var short=document.getElementById(icp+'-short');
+  var btns=tabs.querySelectorAll('.vtab');
+  if(v==='full'){full.classList.add('active');short.classList.remove('active');btns[0].classList.add('active');btns[1].classList.remove('active');}
+  else{short.classList.add('active');full.classList.remove('active');btns[1].classList.add('active');btns[0].classList.remove('active');}
+}
+</script>
+</body>
+</html>
